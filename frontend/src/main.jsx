@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './style.css'
 
-const API = import.meta.env.VITE_API_URL || '/api'
+const API = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? 'https://split-bills-sjjd.onrender.com/api' : '/api')
 const money = paise => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(paise / 100)
 const rupeesToPaise = value => {
   if (!/^\d+(?:\.\d{1,2})?$/.test(value.trim())) throw new Error('Enter a valid amount with up to two decimal places.')
